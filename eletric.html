@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>點亮電路燈會</title>
+<meta name="claude:search" content="國小四年級自然「好玩的電路」單元的電路小遊戲與複習闖關。三個可以一直玩的遊戲：轉動電線接通電路的拼圖、接住導電物品的反應遊戲、照客人訂單設計串聯並聯電路的限時遊戲，並保留最佳紀錄。另外有五關複習題。學生闖五關：接電線讓燈泡發亮、測試導電物品、判斷串聯與並聯、操作小馬達風扇、找出用電危險，每過一關就點亮一盞燈籠。畫面是紅色的元宵燈會。A Lantern Festival themed circuit quiz game for elementary science review.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&display=swap">
+<style>
+/* 固定的燈會夜色：深紅夜空、米色燈紙、燈黃、青綠按鈕 */
+:root{color-scheme:light;--sky:#8a1230;--deep:#560a20;--paper:#fff7e6;--ink:#33121a;--lamp:#ffc83d;--teal:#0a736e;--soft:#f4e3c4;--bad:#b3261e;--f:"Chiron GoRound TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--sky);color:var(--paper);font:500 17px/1.6 var(--f);overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-weight:900;line-height:1.2;text-wrap:balance}
+button{font:700 17px/1.35 var(--f);color:inherit;cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:4px solid #1b9aff;outline-offset:3px}
+svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+.go{background:var(--teal);color:#fff;border-radius:14px;padding:10px 24px;box-shadow:0 4px 0 #05494a}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #05494a}
+.line{border:2px solid currentColor;border-radius:14px;padding:6px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#home{min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+#home header{text-align:center;padding:36px 16px 0}
+#home h1{font-size:clamp(34px,6vw,52px)}
+#home header p{max-width:34em;margin:8px auto 0}
+#row{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(1120px,100% - 24px);margin:14px auto 0}
+#row button{display:flex;flex-direction:column;align-items:center;padding:0 2px 8px;border-radius:18px}
+#row button:nth-child(even){margin-top:42px}
+#row svg{width:min(100%,190px);transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+#row button:nth-child(even) svg{animation-duration:6.5s;animation-direction:alternate-reverse}
+#row b{font-size:19px}#row small{font-size:15px;font-weight:500}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+#fair{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:min(1000px,100% - 32px);margin:22px auto 34px}
+#fair button{background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden;padding:0 0 14px;box-shadow:0 8px 0 var(--deep);display:flex;flex-direction:column;align-items:center;transition:transform .15s}
+#fair button:hover{transform:translateY(-5px)}
+#fair svg{width:100%}#fair b{font-size:23px;margin-top:10px}#fair span{font-weight:500;font-size:16px;padding:0 10px}#fair em{font-style:normal;color:var(--teal);font-size:16px}
+#home>h2{text-align:center;font-size:26px}
+@media(max-width:640px){#fair{grid-template-columns:minmax(0,1fr);gap:16px}#fair button{display:grid;grid-template-columns:130px minmax(0,1fr);text-align:left;padding:0;column-gap:12px;align-content:center}#fair svg{grid-row:1/4;height:100%}#fair b{font-size:20px;margin-top:8px}#fair span{padding:0 8px 0 0;font-size:15px}#fair em{padding-bottom:8px;font-size:15px}}
+#hill{margin-top:auto;width:100%;height:200px;max-width:none}
+#foot{background:#3d0616;padding:14px 16px 26px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+#rev{background:var(--paper);color:var(--ink);padding:28px max(16px,calc(50vw - 400px))}
+#rev h2{font-size:24px}#rev ul{margin:10px 0 0;padding-left:1.3em}#rev li{margin:6px 0}
+@media(max-width:640px){#row{grid-template-columns:repeat(6,minmax(0,1fr))}#row button{grid-column:span 2}#row button:nth-child(4){grid-column:2/span 2}#row button:nth-child(even){margin-top:0}#row svg{width:104px}#row b{font-size:16px}#row small{font-size:14px}#hill{height:130px}}
+</style>
+<main id="home">
+ <header><h1 id="ht">點亮電路燈會</h1><p id="hp">選一個攤位玩遊戲，挑戰自己的最佳紀錄！</p></header>
+ <div id="fair"></div>
+ <h2>複習闖關</h2>
+ <div id="row"></div>
+ <svg id="hill" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 110C160 40 300 60 470 100S820 30 1200 90V200H0Z" fill="#6f0e28"/>
+  <path d="M0 150C240 90 420 130 640 140S1000 90 1200 130V200H0Z" fill="#560a20"/>
+  <g fill="#3d0616"><path d="M70 200V135L60 137 120 100 180 137 170 135V200ZM880 200V120L866 123 940 78 1014 123 1000 120V200ZM1010 200V150L1000 152 1050 124 1100 152 1090 150V200ZM190 200V155L182 157 225 130 268 157 260 155V200Z"/><path d="M0 182H1200V200H0Z"/></g>
+  <g fill="#ffc83d"><path d="M100 150H114V166H100ZM126 150H140V166H126ZM910 138H926V158H910ZM934 138H950V158H934ZM958 138H974V158H958ZM1042 160H1058V176H1042ZM218 164H232V178H218Z"/></g>
+ </svg>
+ <div id="foot"><button class="line" id="snd" aria-pressed="true">音效：開</button><button class="line" id="reset">全部重玩</button></div>
+ <section id="rev" hidden><h2>這些觀念再看一次</h2><ul id="revl"></ul></section>
+</main>
+
+<style>
+#play{min-height:100vh;padding:14px 12px 28px;display:flex;flex-direction:column;align-items:center}
+#bar{width:min(940px,100%);display:flex;align-items:center;gap:14px;margin-bottom:12px}
+#bar h2{font-size:21px;flex:1}
+#dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}#dots i{width:12px;height:12px;border-radius:50%;background:var(--deep);border:2px solid #d9808f}#dots .d{background:var(--lamp);border-color:var(--lamp)}#dots .n{border-color:#fff;background:#fff}
+#card{width:min(940px,100%);background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(16px,3vw,32px);box-shadow:0 8px 0 var(--deep)}
+#q{font-size:clamp(21px,3vw,27px);text-align:center}
+#sub{text-align:center;margin-top:4px}
+#pic{margin:16px auto;display:flex;gap:16px;justify-content:center;align-items:flex-start}
+#pic figure{margin:0;flex:1;max-width:430px;background:#fff;border-radius:18px;padding:8px}
+#pic figure>svg{width:100%}
+#pic figcaption{text-align:center;font-weight:700;font-size:16px}
+#pic .ref{flex:.62}
+#opts{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#opts button{flex:1 1 170px;max-width:420px;background:var(--soft);border:3px solid #c9a86b;border-radius:16px;padding:12px 14px;min-height:58px}
+#opts button:hover:enabled{background:var(--lamp)}
+#opts button:disabled{cursor:default;color:#5b4249}
+#opts .ok{background:#cdeee4;border-color:var(--teal);color:var(--ink)!important}
+#opts .no{background:#ffdcd6;border-color:var(--bad);color:var(--ink)!important}
+#opts .sel{background:var(--teal);border-color:#05494a;color:#fff}
+#fb{margin-top:16px;border-radius:16px;padding:12px 18px;background:var(--soft);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#fb p{flex:1 1 260px}#fb.good{background:#cdeee4}#fb.miss{background:#ffdcd6}
+.flow{stroke-dasharray:5 13;animation:flow .7s linear infinite}@keyframes flow{to{stroke-dashoffset:-18}}
+.tap{cursor:pointer}.tap:hover .hi,.tap:focus .hi{stroke:#1b9aff}
+.hit{fill:#cdeee4!important}
+@keyframes cw{to{transform:rotate(360deg)}}
+#spot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+#spot button{background:#fff;border:3px solid #e2cda3;border-radius:16px;padding:6px 6px 10px;font-size:16px;color:var(--ink)}
+#spot svg{width:100%}#spot .ok{border-color:var(--bad);background:#ffdcd6}#spot .no{border-color:var(--teal);background:#cdeee4}
+#end{text-align:center}#end>svg{width:200px;margin:auto}#end ul{text-align:left;max-width:36em;margin:14px auto;padding-left:1.3em}#end li{margin:7px 0}
+#stars{display:flex;justify-content:center;gap:6px;margin:10px}#stars svg{width:46px}
+#end div.b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+@media(max-width:560px){#pic{gap:8px}#pic.two{flex-direction:column;align-items:center}#pic.two figure{width:100%}#pic.two .ref{width:58%;flex:none}#spot{grid-template-columns:repeat(2,minmax(0,1fr))}#bar h2{font-size:17px;flex:1 0 auto}#bar{gap:10px}#bar .line{padding:6px 10px;flex:none}#dots i{width:10px;height:10px}#fb .go{width:100%}}
+</style>
+<main id="play" hidden>
+ <div id="bar"><button class="line" id="back">回燈會</button><h2 id="lt"></h2><div id="dots" role="img"></div></div>
+ <section id="card">
+  <div id="game"><h2 id="q" tabindex="-1"></h2><p id="sub"></p><div id="pic"></div><div id="opts"></div>
+  <div id="fb" role="status"></div></div>
+  <div id="end" hidden></div>
+ </section>
+</main>
+
+<style>
+#arc{min-height:100vh;padding:14px 12px 24px;display:flex;flex-direction:column;align-items:center}
+#abar{width:min(620px,100%);display:flex;gap:12px;align-items:center;margin-bottom:10px}#abar h2{flex:1;font-size:21px}#abar .line{flex:none;padding:6px 12px}#abar b{font-size:18px;text-align:right}
+#tip{text-align:center;margin-bottom:10px;min-height:1.6em}
+#ag{position:relative;width:min(560px,100%)}
+#ag>svg{width:min(100%,calc(100vh - 230px));min-width:min(100%,300px);margin:auto;border-radius:18px;background:var(--deep)}
+#ag canvas{display:block;width:100%;border-radius:18px;touch-action:none}
+.t{cursor:pointer}.t .w{transition:transform .16s}.t .w path{stroke:#8b7a6a}.t.c .w path{stroke:#e2483d}.t:focus-visible{outline:none}.t:focus-visible>rect{stroke:#1b9aff;stroke-width:4}
+#over{position:absolute;inset:0;background:#33121ae0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}#over h2{font-size:30px}
+#abtn{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#ord{display:flex;align-items:center;gap:4px}#ord svg{width:84px;flex:none}#ord p{flex:1;background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 16px;font-weight:700;font-size:20px;line-height:1.4}
+#brd{background:#fff;border-radius:18px;margin:8px 0;padding:6px}#brd svg{height:min(36vh,300px);width:100%}
+.pick{display:grid;grid-template-columns:3.6em repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin-top:8px}.pick.w{grid-template-columns:3.6em repeat(2,minmax(0,1fr))}.pick b{font-size:17px}
+.pick button{background:var(--paper);color:var(--ink);border:3px solid #e2cda3;border-radius:14px;padding:6px 4px}.pick [aria-pressed=true]{background:var(--lamp);border-color:#fff}
+#tm{height:12px;border-radius:6px;background:var(--deep);overflow:hidden;margin-bottom:8px}#tm i{display:block;height:100%;background:var(--lamp)}
+#test{width:100%;margin-top:14px;font-size:20px}
+#over ul{text-align:left;margin:0;padding-left:1.2em;font-size:16px;max-height:40%;overflow:auto}
+</style>
+<main id="arc" hidden>
+ <div id="abar"><button class="line" id="aback">回燈會</button><h2 id="at"></h2><b id="as"></b></div>
+ <p id="tip" role="status"></p><div id="ag"></div><div id="abtn"></div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+
+/* ---------- 圖 ---------- */
+const bat=(x,y,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-1:1} 1)"><rect x="-62" y="-6" width="8" height="12" rx="2" fill="#9aa0a6"/><rect x="-55" y="-16" width="110" height="32" rx="5" fill="#2f7fc4"/><path d="M-50-16H-22V16H-50a5 5 0 0 1-5-5V-11a5 5 0 0 1 5-5Z" fill="#ffc83d"/><path d="M-55 6H55V11a5 5 0 0 1-5 5H-50a5 5 0 0 1-5-5Z" fill="#000" opacity=".16"/><rect x="55" y="-9" width="6" height="18" rx="2" fill="#9aa0a6"/><path d="M-45 0h12M-39-6v12" stroke="#33121a" stroke-width="3"/><path d="M34 0h12" stroke="#fff" stroke-width="3"/></g>`;
+const bulb=(x,y,l,ask)=>{const c=['#dfe6ea','#ffeaa6','#ffd75a','#fff04a'][l],r=[0,28,38,56][l];
+ return `<g transform="translate(${x} ${y})">${l?`<circle cy="-43" r="${r}" fill="#ffc83d" opacity="${[0,.16,.32,.42][l]}"/>`:''}${l>2?`<g stroke="#f0a000" stroke-width="4" stroke-linecap="round">${[-90,-50,-130,-10,-170].map(a=>{a*=Math.PI/180;const p=q=>`${Math.cos(a)*q} ${-43+Math.sin(a)*q}`;return`<path d="M${p(32)}L${p(43)}"/>`}).join('')}</g>`:''}
+ <circle cy="-43" r="20" fill="${c}" stroke="#6c7a80" stroke-width="2"/>${ask?`<text y="-34" text-anchor="middle" font-size="26" font-weight="900" fill="#0a736e">?</text>`:`<path d="M-6-26V-42l4-6 4 6 4-6V-26" fill="none" stroke="${l?'#d9541e':'#6c7a80'}" stroke-width="2"/>`}
+ <rect x="-11" y="-26" width="22" height="22" rx="2" fill="#c98f3a"/><path d="M-12-20 12-17M-12-13 12-10" stroke="#8a5a1a" stroke-width="2.5"/><path d="M-22 0V-4H22V0Z" fill="#8f969b"/><circle cx="-22" r="4" fill="#8f969b"/><circle cx="22" r="4" fill="#8f969b"/></g>`};
+const sock=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-12" y="-16" width="24" height="13" fill="none" stroke="#8a5a1a" stroke-width="2" stroke-dasharray="4 3"/><circle cx="-22" r="4" fill="#8f969b"/><circle cx="22" r="4" fill="#8f969b"/></g>`;
+const motor=(x,y,sp,dir)=>`<g transform="translate(${x} ${y})"><g transform="translate(0 -62)"><g style="${sp?`animation:cw ${sp>1?.35:1.1}s linear infinite ${dir<0?'reverse':''}`:''}">${[0,120,240].map((a,i)=>`<path transform="rotate(${a})" d="M0 0C-20-10-18-40 2-44 16-36 12-12 0 0Z" fill="${['#e2483d','#ffc83d','#0a8f88'][i]}"/>`).join('')}<circle r="6" fill="#33121a"/></g>${sp?`<g fill="none" stroke="#4aa3d8" stroke-width="4" stroke-linecap="round">${(sp>1?[56,68,80,92]:[56,68]).map(d=>`<path d="M${d}-20q10 10 0 20t0 20"/><path d="M${-d}-20q-10 10 0 20t0 20"/>`).join('')}</g>`:''}</g><path d="M-3-54H3V-22H-3Z" fill="#777"/><rect x="-20" y="-26" width="40" height="28" rx="6" fill="#a9b2b8"/><path d="M-20-6H20V-4a6 6 0 0 1-6 6H-14a6 6 0 0 1-6-6Z" fill="#2c5fa8"/><circle cx="-22" r="5" fill="#c98f3a"/><circle cx="22" r="5" fill="#c98f3a"/></g>`;
+/* 方形電路：o.b 電池接法, o.l 燈泡接法, o.v 亮度 */
+function circ(o){
+ const {b='one',l='one',v=0,ask,item,mot,sw,flip,gone}=o,W=[],R='#d63a2f',K='#3d3d46',w=(d,c)=>W.push([d,c]);let g='';
+ const SP2=sw!==undefined&&l=='par'&&!mot,y1=SP2?68:90,y2=SP2?132:170,s1=SP2?146:140,s2=SP2?178:172,top=mot?125:y1,B=b=='par'?[190,232]:[212],low=B[B.length-1];
+ w(`M50 ${low}V${top}`,R);w(sw===undefined?`M350 ${top}V${low}`:`M350 ${top}V${s1}M350 ${s2}V${low}`,K);
+ if(b=='ser'){w(`M50 212H73`,R);w('M197 212H203',K);w('M327 212H350',K);g+=bat(135,212,flip)+bat(265,212,flip)}
+ else for(const y of B){w(`M50 ${y}H138`,R);w(`M262 ${y}H350`,K);g+=bat(200,y,flip)}
+ const ld=(x,y,i)=>gone&&i?sock(x,y):bulb(x,y,v,ask);
+ if(mot){w('M50 125H178',R);w('M222 125H350',K);g+=motor(200,125,mot.sp,mot.dir)}
+ else if(item){w('M50 90H98',R);w('M142 90H232',K);w('M348 90H350',K);g+=ld(120,90,0)+`<g transform="translate(290 90)">${item}</g>`}
+ else if(l=='ser'){w('M50 90H108',R);w('M152 90H248',K);w('M292 90H350',K);g+=ld(130,90,0)+ld(270,90,1)}
+ else if(l=='par'){w(`M50 ${y1}H178M50 ${y2}H178`,R);w(`M222 ${y1}H350M222 ${y2}H350`,K);g+=ld(200,y1,0)+ld(200,y2,1)}
+ else{w('M50 90H178',R);w('M222 90H350',K);g+=ld(200,90,0)}
+ if(sw!==undefined)g+=`<path d="M350 ${s2}L${sw?350:376} ${sw?s1:s1+6}" stroke="#c98f3a" stroke-width="7" stroke-linecap="round"/><circle cx="350" cy="${s1}" r="6" fill="#8f969b"/><circle cx="350" cy="${s2}" r="6" fill="#8f969b"/><text x="338" y="${s1+22}" text-anchor="end" font-size="16" font-weight="700" fill="#33121a">開關</text>`;
+ const run=(v||mot&&mot.sp)&&!gone;
+ return `<svg viewBox="20 -12 370 267" role="img" aria-label="電路圖">${W.map(([d,c])=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}${run?W.map(([d])=>`<path d="${d}" class="flow" fill="none" stroke="#ffd75a" stroke-width="3"/>`).join(''):''}${g}</svg>`}
+
+const IT={
+ 迴紋針:'<path d="M-58 0H-30M58 0H34" stroke="#3d3d46" stroke-width="5"/><path d="M-20 12H26a12 12 0 0 0 0-24H-24a9 9 0 0 0 0 18H22" fill="none" stroke="#8a949b" stroke-width="5" stroke-linecap="round"/>',
+ 橡皮擦:'<rect x="-52" y="-20" width="104" height="40" rx="7" fill="#fff" stroke="#b9b0a0" stroke-width="2"/><path d="M-22-20H45a7 7 0 0 1 7 7V13a7 7 0 0 1-7 7H-22Z" fill="#7dbb4c"/><path d="M-6-20V20M12-20V20M30-20V20M-22 0H52" stroke="#d6eec3" stroke-width="5"/>',
+ 十元硬幣:'<path d="M-58 0H58" stroke="#3d3d46" stroke-width="5"/><circle r="31" fill="#b4bcc2" stroke="#7f898f" stroke-width="4"/><text y="9" text-anchor="middle" font-size="26" font-weight="900" fill="#4d565b">10</text>',
+ 色紙:'<path d="M-46-36H46V36H-46Z" fill="#f2a07f"/><path d="M46 14V36H22Z" fill="#c9714f"/>',
+ 長尾夾:'<path d="M-58 0H-30M58 0H30" stroke="#3d3d46" stroke-width="5"/><path d="M-30 0C-46-16-34-24-6-6M30 0C46-16 34-24 6-6" fill="none" stroke="#8a949b" stroke-width="5"/><path d="M-14-10H14L24 24H-24Z" fill="#1f9cc0"/><path d="M-20 14H20L24 24H-24Z" fill="#14708b"/>',
+ 鋁箔紙:'<path d="M-52-24-20-32 8-26 44-34 54 4 46 30 12 26-18 34-50 24-46 2Z" fill="#c3cbd0"/><path d="M-20-32-8 0-46 2M8-26-8 0 12 26M44-34 24-4 54 4M24-4-8 0M24-4 12 26" stroke="#8d979d" stroke-width="2.5" fill="none"/>',
+ 電線的塑膠皮:'<rect x="-52" y="-11" width="104" height="22" rx="11" fill="#d63a2f"/><path d="M-44-5H40" stroke="#ff9a8f" stroke-width="4" stroke-linecap="round"/><ellipse cx="46" rx="6" ry="9" fill="#5c0f0a"/>',
+ 銅線:'<path d="M-58 0C-40-14-30 14-14 0S14-14 28 0 48 6 58 0" fill="none" stroke="#c4682b" stroke-width="7"/><path d="M-58 0C-40 14-30-14-14 0S14 14 28 0 48-6 58 0" fill="none" stroke="#8f4315" stroke-width="3"/>'};
+
+const PN={glass:'玻璃罩',fil:'燈絲',lead:'導線',screw:'螺紋金屬體',tip:'接點'};
+const bigBulb=(on,tap=1)=>{const G=(p,s)=>tap?`<g class="tap" data-p="${p}" tabindex="0" role="button" aria-label="部位${Object.keys(PN).indexOf(p)+1}">${s}</g>`:s;
+ return `${on?'<circle cx="150" cy="95" r="118" fill="#ffc83d" opacity=".35"/>':''}
+ ${G('glass',`<path class="hi" d="M112 190C112 160 70 148 70 95a80 80 0 0 1 160 0C230 148 188 160 188 190Z" fill="${on?'#ffe45c':'#d9ecf2'}" stroke="#6c8a94" stroke-width="4"/><path d="M92 74a62 62 0 0 1 34-40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`)}
+ ${G('screw',`<path class="hi" d="M108 188H192V204L198 212 192 220 198 232 192 240 198 252 188 272H112L102 252 108 240 102 232 108 220 102 212 108 204Z" fill="#a4aeb4" stroke="#5f6a70" stroke-width="4"/><path d="M106 214 194 206M106 234 194 226M106 254 194 246" stroke="#5f6a70" stroke-width="4"/>`)}
+ ${G('tip',`<path class="hi" d="M122 272H178L166 300H134Z" fill="#4a5359" stroke="#22282b" stroke-width="4"/><path d="M112 262H188V310H112Z" fill="transparent"/>`)}
+ ${G('lead',`<path d="M122 96 134 180V232H110M178 96 166 180 150 276" fill="none" stroke="transparent" stroke-width="24"/><path class="hi" d="M122 96 134 180V226H110M178 96 166 180 150 276" fill="none" stroke="#d8a400" stroke-width="7" stroke-linejoin="round"/>`)}
+ ${G('fil',`<path d="M116 86H184" stroke="transparent" stroke-width="44"/><path class="hi" d="M122 96 130 76 138 96 146 76 154 96 162 76 170 96 178 96" fill="none" stroke="${on?'#e2483d':'#4a5359'}" stroke-width="5" stroke-linejoin="round"/>`)}`};
+
+/* 用電安全小圖 */
+const box='<rect x="6" y="16" width="38" height="58" rx="5" fill="#efe9dc" stroke="#b9ab8d" stroke-width="2"/><path d="M19 30v9M31 30v9M19 53v9M31 53v9" stroke="#33121a" stroke-width="3"/>';
+const hand=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="0" y="-15" width="50" height="30" rx="13" fill="#f0b48c"/><path d="M4-7H24M2 1H24M5 9H24" stroke="#c98258" stroke-width="2.5" stroke-linecap="round"/><path d="M12-14C20-27 32-25 34-15" fill="#f0b48c"/><rect x="44" y="-18" width="34" height="36" rx="4" fill="#2f7fc4"/></g>`;
+const wrap=s=>`<svg viewBox="0 0 130 90" aria-hidden="true">${s}</svg>`;
+const SP=[
+ ['拉著電線拔插頭',1,'不可以拉扯電線。要用手拿好插頭再拔。',box+'<path d="M40 50H52V66H40Z" fill="#33121a"/><path d="M52 58C64 60 66 46 82 46" fill="none" stroke="#33121a" stroke-width="5"/><path d="M58 24H84M58 24l8-6M58 24l8 6" transform="rotate(180 71 24)" stroke="#e2483d" stroke-width="4" fill="none"/>'+hand(74,46)],
+ ['插頭完全插好',0,'插頭插到底、插緊，這是正確的做法。',box+'<path d="M12 47H40V67H12Z" fill="#33121a"/><path d="M40 57C70 57 70 80 128 78" fill="none" stroke="#33121a" stroke-width="6"/>'],
+ ['用溼溼的手碰插座',1,'潮溼的手不可以碰插座和插頭，會觸電。',box+hand(48,44)+'<path d="M58 62q-6 9 0 12q6-3 0-12M76 64q-6 9 0 12q6-3 0-12M94 60q-6 9 0 12q6-3 0-12M66 8q-6 9 0 12q6-3 0-12" fill="#2f9be0" stroke="#2f9be0" stroke-width="3"/>'],
+ ['繼續用破皮的電線',1,'電線的塑膠皮破損，要立刻更換。','<path d="M0 58C20 56 30 50 48 47M82 40C100 36 112 30 130 30" stroke="#33121a" stroke-width="15" fill="none"/><path d="M46 44 84 38M46 48 84 41M48 52 82 46M52 46 66 28M62 46 74 62M70 42 84 26" stroke="#c4682b" stroke-width="3.5" stroke-linecap="round"/>'],
+ ['久不用的遙控器先取出電池',0,'長期不用的電器要把電池取出來，這是正確的做法。','<g transform="rotate(-8 60 40)"><rect x="8" y="16" width="112" height="36" rx="9" fill="#4a5359"/><rect x="22" y="22" width="66" height="24" rx="3" fill="#22282b"/></g><g transform="translate(66 72) scale(.75)">'+bat(0,0)+'</g>'],
+ ['插頭沒有插到底',1,'使用電器時，插頭要完全插好。',box+'<path d="M31 53H56M31 62H56" stroke="#8f969b" stroke-width="4"/><path d="M54 46H76V69H54Z" fill="#33121a"/><path d="M76 57C100 57 100 80 130 78" fill="none" stroke="#33121a" stroke-width="6"/>'],
+ ['延長線插滿很多電器',1,'延長線不要同時連接太多電器。','<rect x="8" y="48" width="114" height="24" rx="6" fill="#efe9dc" stroke="#b9ab8d" stroke-width="2"/>'+[16,37,58,79,100].map((x,i)=>`<path d="M${x+7} 40C${x+7} 18 ${x-6+i*4} 22 ${x+i*3} 0" fill="none" stroke="${i%2?'#8a1230':'#33121a'}" stroke-width="5"/><rect x="${x}" y="34" width="15" height="22" rx="3" fill="${i%2?'#8a1230':'#33121a'}"/>`).join('')],
+ ['廢電池丟進電池回收筒',0,'廢電池要送到指定地點回收，這是正確的做法。','<rect x="36" y="34" width="58" height="54" rx="6" fill="#3c9a4a"/><rect x="32" y="28" width="66" height="10" rx="4" fill="#c3cbd0"/><text x="65" y="69" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">回收</text><g transform="translate(66 13) rotate(35) scale(.4)">'+bat(0,0)+'</g>'],
+ ['使用時電線捲成一團',1,'使用電器時，電線不要捲在一起。','<path d="M0 18C40 10 100 20 92 46S30 74 34 46 96 26 98 52 38 86 30 60 74 22 86 40 60 72 52 54 100 60 130 76" fill="none" stroke="#33121a" stroke-width="6"/>']];
+
+/* 燈籠 */
+const LC=[['#ffd9c9','#e2483d'],['#ffb3a0','#f07b3f'],['#ffe08a','#e2483d'],['#b9ece2','#0a8f88'],['#ffd48a','#c9622b']];
+function lantern(k,on){const [a,b]=on?LC[k]:['#c4667a','#6a0f27'],e=on?'#33121a':'#3d0616',S=`<path d="M100 0V46" stroke="#e7b98a" stroke-width="3"/>${on?'<circle cx="100" cy="118" r="98" fill="#ffc83d" opacity=".2"/><circle cx="100" cy="118" r="78" fill="#ffc83d" opacity=".25"/>':''}`,T=`<path d="M100 180V194M92 194H108L111 226H89Z" fill="${b}" stroke="${b}" stroke-width="3"/>`;
+ const eye=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="${e}"/>`;
+ const B=[
+ `<path d="M76 70C60 20 84 14 92 64ZM124 70C140 20 116 14 108 64Z" fill="${b}"/><ellipse cx="100" cy="122" rx="62" ry="58" fill="${a}"/><path d="M158 140A62 58 0 0 1 42 140 80 60 0 0 0 158 140Z" fill="${b}" opacity=".55"/>${eye(78,114)+eye(122,114)}<path d="M94 126h12l-6 7ZM100 133v6" fill="${b}" stroke="${b}" stroke-width="3"/>`,
+ `<path d="M148 118 190 84V152Z" fill="${b}"/><path d="M90 74C100 50 128 54 130 82Z" fill="${b}"/><ellipse cx="94" cy="120" rx="68" ry="50" fill="${a}"/><path d="M92 82q18 38 0 76M116 84q16 36 0 72" stroke="${b}" stroke-width="6" fill="none"/>${eye(58,110)}<path d="M34 132q12 8 22 0" stroke="${e}" stroke-width="4" fill="none"/>`,
+ `<ellipse cx="100" cy="118" rx="66" ry="56" fill="${b}"/><path d="M100 62C56 72 56 164 100 174 144 164 144 72 100 62Z" fill="${a}" opacity=".5"/><path d="M100 62V174M70 68C44 92 44 144 70 168M130 68C156 92 156 144 130 168" stroke="${a}" stroke-width="4" fill="none"/><rect x="72" y="52" width="56" height="14" rx="4" fill="${on?'#ffc83d':'#a8475a'}"/><rect x="72" y="170" width="56" height="14" rx="4" fill="${on?'#ffc83d':'#a8475a'}"/>`,
+ `${[0,72,144,216,288].map((r,i)=>`<path transform="rotate(${r} 100 118)" d="M100 118C70 100 74 58 104 50 130 66 124 100 100 118Z" fill="${i%2?a:b}" stroke="${e}" stroke-width="2"/>`).join('')}<circle cx="100" cy="118" r="13" fill="${on?'#ffc83d':'#a8475a'}"/>`,
+ `<path d="M48 64 78 72 122 72 152 64 158 124A58 56 0 0 1 42 124Z" fill="${b}"/><ellipse cx="100" cy="144" rx="38" ry="32" fill="${a}"/><circle cx="76" cy="104" r="22" fill="${a}"/><circle cx="124" cy="104" r="22" fill="${a}"/>${eye(76,104)+eye(124,104)}<path d="M92 118H108L100 132Z" fill="${on?'#ffc83d':'#560a20'}"/>`][k];
+ return `<svg viewBox="0 0 200 230" aria-hidden="true">${S+T+B}</svg>`}
+
+/* ---------- 題目 ---------- */
+const fig=(s,c,r)=>`<figure class="${r?'ref':''}">${s}${c?`<figcaption>${c}</figcaption>`:''}</figure>`;
+const one=fig(circ({v:2}),'原來的亮度',1);
+const M=(q,o,why,pic='',after='',fix)=>({t:'mcq',q,o,why,pic,after,fix});
+const part=(p,q,why)=>({t:'part',p,q,why});
+const item=(n,ok,why)=>M(`把「${n}」接進電路，燈泡會亮嗎？`,ok?['會亮','不會亮']:['不會亮','會亮'],why,fig(circ({item:IT[n],ask:1}),n),fig(circ({item:IT[n],v:ok?2:0}),n+(ok?'：良導體':'：不良導體')),['會亮','不會亮']);
+const CN=['電池串聯','電池並聯','燈泡串聯','燈泡並聯'],BR=['更亮','不變','更暗'];
+const kind=(c,i,br,v,w1,w2)=>[M('兩個電池或兩個燈泡，這是哪一種接法？',[CN[i],...CN.filter(x=>x!=CN[i])],w1,fig(circ({...c,ask:1})),'',CN),
+ M(`${CN[i]}時，燈泡的亮度會怎麼變？`,[BR[br],...BR.filter(x=>x!=BR[br])],w2,one+fig(circ({...c,ask:1}),CN[i]),one+fig(circ({...c,v}),CN[i]+'：'+BR[br]),BR)];
+const fan=(q,sub,goal,hint,why)=>({t:'fan',q,sub,goal,hint,why});
+
+const LV=[
+{n:'讓燈泡發亮',s:'電池、電線、燈泡',note:['電池凸起的一端是正極（＋），平的一端是負極（－）。','燈絲兩端的導線，一條接到螺紋金屬體，一條接到底部的接點。','兩條電線分別從螺紋金屬體和接點，接到電池的正極和負極，燈泡就會發亮。'],q:[
+ part('fil','點一點：哪裡是「燈絲」？','燈絲在玻璃罩裡面，電流通過時會發亮。'),
+ part('screw','點一點：哪裡是「螺紋金屬體」？','螺紋金屬體是燈泡外側一圈一圈的金屬，可以接電線。'),
+ part('tip','點一點：哪裡是「接點」？','接點在燈泡最底部，是灰色的金屬，可以接電線。'),
+ part('lead','點一點：哪裡是「導線」？','導線有兩條，連接燈絲的兩端，一條接到螺紋金屬體，一條接到接點。'),
+ {t:'wire',q:'用兩條電線，讓燈泡亮起來！',why:'成功！兩條電線分別從螺紋金屬體和接點，接到電池的兩極，形成通路。'},
+ M('把電池的正極、負極反過來接，燈泡還會亮嗎？',['還是會亮','不會亮'],'只要兩條電線分別接到兩極，形成通路，燈泡就會亮。'),
+ M('接法正確，燈泡卻不亮。哪一個「不是」可能的原因？',['電線外面有塑膠皮','電池沒有電了','電線接觸不良','燈泡裡的燈絲斷了'],'電線外面本來就有塑膠皮，裡面的銅線才會導電。沒電、接觸不良、燈絲斷掉都會讓燈泡不亮。'),
+ M('連接 LED 時，長腳要接到電池的哪一極？',['正極（＋）','負極（－）'],'LED 的長腳接正極，短腳接負極，才會發亮。','','',['正極（＋）','負極（－）'])]},
+{n:'導電小偵探',s:'良導體、開關',note:['金屬物品大多能讓電流通過，是電的良導體。','橡皮擦、紙、塑膠不能讓燈泡發亮，是電的不良導體。','開關用良導體的連接或分開，讓電路形成通路或斷路。'],q:[
+ item('迴紋針',1,'迴紋針是金屬做的，電流可以通過。'),item('橡皮擦',0,'橡皮擦不是金屬，電流無法通過。'),
+ item('十元硬幣',1,'硬幣是金屬做的，電流可以通過。'),item('電線的塑膠皮',0,'塑膠是不良導體，包在銅線外面讓我們安全使用。'),
+ item('長尾夾',1,'電線接在長尾夾的金屬部分，電流可以通過。'),item('色紙',0,'紙是不良導體，電流無法通過。'),
+ item('鋁箔紙',1,'鋁箔紙雖然叫「紙」，其實是金屬，可以導電！'),item('銅線',1,'銅線是金屬，所以電線裡面用銅線來傳送電流。'),
+ M('打開手電筒的開關，裡面的金屬片會怎麼樣？',['連接起來，形成通路','分開，形成斷路'],'金屬片移動後連接電路的兩端，形成通路，燈泡就亮了。',fig(circ({sw:0}),'開關怎麼動，燈泡才會亮？'),fig(circ({sw:1,v:2}),'通路')),
+ M('哪一組材料可以做成能開也能關的簡易開關？',['迴紋針和紙板','迴紋針和鋁箔紙','橡皮擦和色紙'],'開關要有良導體，也要有不良導體。迴紋針和鋁箔紙都會導電，燈泡會一直亮，關不掉。')]},
+{n:'串聯和並聯',s:'誰比較亮？',note:['電池串聯：燈泡比較亮。電池並聯：亮度不變，電力可以持續較久。','燈泡串聯：亮度減弱。燈泡並聯：維持原來的亮度，但電池比較快沒電。','燈泡串聯時壞一個，全部都不亮；並聯時壞一個，另一個還會亮。'],q:[
+ ...kind({b:'ser'},0,0,3,'一個電池的正極接另一個電池的負極，排成一串，是電池串聯。','電池串聯時電力變強，燈泡會比較亮。'),
+ ...kind({b:'par'},1,1,2,'正極接正極、負極接負極，是電池並聯。','電池並聯時，燈泡會維持原來的亮度。'),
+ ...kind({l:'ser'},2,2,1,'兩個燈泡接在同一個通路上，是燈泡串聯。','燈泡串聯時，燈泡亮度會減弱。'),
+ ...kind({l:'par'},3,1,2,'兩個燈泡分別和電池連接，形成不同的通路，是燈泡並聯。','燈泡並聯時，每個燈泡都維持原來的亮度。'),
+ M('燈泡串聯時，壞掉一個燈泡，另一個會怎麼樣？',['也不亮了','還會亮'],'兩個燈泡在同一個通路上，壞掉一個就變成斷路，全部都不亮。',fig(circ({l:'ser',v:1})),fig(circ({l:'ser',v:0,gone:1}),'變成斷路')),
+ M('燈泡並聯時，壞掉一個燈泡，另一個會怎麼樣？',['還會亮','也不亮了'],'兩個燈泡有各自的通路，另一個不受影響，還會亮。',fig(circ({l:'par',v:2})),fig(circ({l:'par',v:2,gone:1}),'另一個通路還在')),
+ M('兩個電池怎麼接，電力可以持續比較久？',['電池並聯','電池串聯'],'電池並聯時燈泡亮度不變，電力可以持續較久。')]},
+{n:'小馬達工程師',s:'動手接風扇',note:['電線接在小馬達兩側的金屬片，形成通路，小馬達就會轉動。','電池的正極、負極反過來接，小馬達會往反方向轉。','電池串聯時風力變強；電池並聯時風力和一個電池差不多。'],q:[
+ M('電線要接在小馬達的哪裡，小馬達才會轉？',['兩側的金屬片','中間的軸心','外面的金屬殼'],'小馬達兩側的金屬片，分別連接電池的正極和負極，形成通路。'),
+ fan('任務：讓風扇轉起來','按開關試試看。',c=>1,'','開關讓電路形成通路，小馬達就轉動了。'),
+ fan('任務：讓風扇改成順時針轉','先打開開關看看原來的方向，再想辦法改變它。',c=>c.flip,'方向還是逆時針。想一想，電池的方向可以怎麼改？','電池正極、負極反過來接，小馬達就往反方向轉。'),
+ fan('任務：讓風扇的風更強','你有兩個電池可以用。',c=>c.b=='ser','風沒有變強。再換一種電池接法試試。','電池串聯，小馬達轉得更快，風也更強。'),
+ fan('任務：風力不變，電力要更持久','一樣可以用兩個電池。',c=>c.b=='par','還不符合任務。哪一種接法風力不變，又比較省電池？','電池並聯，風力和一個電池差不多，但是電力可以持續較久。')]},
+{n:'用電安全隊',s:'找出危險',note:['拔插頭要拿插頭，不拉電線；手溼溼的不碰插座。','塑膠皮破了要換、插頭要插好、延長線不接太多電器、電線不捲在一起。','長期不用的電器要取出電池，廢電池要回收，新舊電池不混用。'],q:[
+ {t:'spot',q:'找出 6 個危險的用電行為！',why:'6 個危險都找到了！從電力公司傳送來的電力比電池強很多，一定要小心。'},
+ M('新電池和舊電池可以混在一起使用嗎？',['不可以','可以'],'新、舊電池不可以混在一起使用。','','',['可以','不可以']),
+ M('家裡的冰箱、電鍋，使用的電力大多從哪裡來？',['電力公司傳送過來','電器裡面的乾電池','牆壁自己產生的'],'家中大部分的電器，都是使用電力公司傳送過來的電力。'),
+ M('為什麼長期不用的電器要取出電池？',['電池裡的化學物質可能流出來','電池會變得越來越重','電池會自己充滿電'],'電池內部含有化學物質，放太久可能流出來，弄壞電器。')]}];
+
+/* ---------- 遊戲流程 ---------- */
+let run=0;
+let S={view:'home',lv:0,i:0,err:0,miss:[],stars:[0,0,0,0,0],rev:[[],[],[],[],[]],snd:true,g:'',best:{maze:0,fall:0,des:0},mz:null},busy=0;
+const KEY='circuit-lantern-g4';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let ac;const beep=(...f)=>{if(!S.snd)return;try{ac=ac||new (window.AudioContext||webkitAudioContext)();f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.23)})}catch(e){}};
+const good=()=>beep(660,880),bad=()=>beep(220,180);
+const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.7 7.2.7-5.500 4.800 1.700 7.100L12 17.600 5.600 21.300l1.700-7.100L1.800 9.400 9 8.700Z" fill="${on?'#ffb400':'#e2cda3'}"/></svg>`;
+
+function home(){S.view='home';save();$('play').hidden=$('arc').hidden=true;$('home').hidden=false;run++;fair();
+ $('row').innerHTML=LV.map((l,k)=>`<button data-k="${k}">${lantern(k,S.stars[k])}<b>${l.n}</b><small>${S.stars[k]?`得到 ${S.stars[k]} 顆星`:l.s}</small></button>`).join('');
+ const n=S.stars.filter(Boolean).length,sum=S.stars.reduce((a,b)=>a+b,0);
+ $('ht').textContent=n==5?'燈會全部點亮了！':'點亮電路燈會';
+ $('hp').textContent=n==5?`五關得到 ${sum} 顆星（滿分 15 顆）。再去攤位挑戰最佳紀錄吧！`:n?`選一個攤位玩遊戲，或是繼續闖關。已經點亮 ${n} 盞燈籠。`:'選一個攤位玩遊戲，挑戰自己的最佳紀錄！';
+ const r=S.rev.flat();$('rev').hidden=!r.length;$('revl').innerHTML=r.map(x=>`<li>${x}</li>`).join('');
+ $('snd').textContent='音效：'+(S.snd?'開':'關');$('snd').setAttribute('aria-pressed',S.snd);$('reset').hidden=!n;scrollTo(0,0)}
+
+const fb=(txt,c='',next)=>{$('fb').className=c;$('fb').innerHTML=`<p>${txt}</p>${next?`<button class="go" id="next">${S.i+1<LV[S.lv].q.length?'下一題':'點亮燈籠'}</button>`:''}`;$('fb').hidden=!txt;if(next){$('next').onclick=()=>{S.i++;step()};$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}};
+const miss=w=>{S.err++;if(!S.miss.includes(w))S.miss.push(w);bad();save()};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const setPic=h=>{$('pic').innerHTML=h;$('pic').hidden=!h;$('pic').className=(h.match(/<figure/g)||[]).length>1?'two':''};
+
+function step(){const L=LV[S.lv];if(S.i>=L.q.length)return finish();
+ S.view='play';save();busy=0;$('home').hidden=true;$('play').hidden=false;$('game').hidden=false;$('end').hidden=true;
+ $('lt').textContent=L.n;$('dots').innerHTML=L.q.map((_,j)=>`<i class="${j<S.i?'d':j==S.i?'n':''}"></i>`).join('');$('dots').setAttribute('aria-label',`第 ${S.i+1} 題，共 ${L.q.length} 題`);
+ const q=L.q[S.i];$('q').textContent=q.q;$('sub').textContent=q.sub||'';$('opts').innerHTML='';fb('');setPic('');({mcq,part:parts,wire,fan:fans,spot})[q.t](q);scrollTo(0,0);$('q').focus({preventScroll:true})}
+
+function mcq(q){setPic(q.pic);const A=q.o[0];
+ $('opts').innerHTML=(q.fix||shuffle(q.o)).map(o=>`<button>${o}</button>`).join('');
+ for(const b of $('opts').children)b.onclick=()=>{const ok=b.textContent==A;for(const x of $('opts').children){x.disabled=true;if(x.textContent==A)x.className='ok'}
+  if(ok)good();else{b.className='no';miss(q.why)}if(q.after)setPic(q.after);fb((ok?'答對了！':`答案是「${A}」。`)+q.why,ok?'good':'miss',1)}}
+
+function parts(q){setPic(fig(`<svg viewBox="20 0 260 320" style="max-height:52vh">${bigBulb(0)}</svg>`));
+ for(const g of $('pic').querySelectorAll('.tap')){g.onclick=()=>{if(busy)return;if(g.dataset.p==q.p){busy=1;good();const h=g.querySelector('.hi');h.style.stroke='#0a736e';h.style.strokeWidth=11;fb('答對了！'+q.why,'good',1)}else{miss(q.why);fb(`那是「${PN[g.dataset.p]}」，再找找看。`,'miss')}};g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();g.onclick()}}}}
+
+function wire(q){const N={p:[95,46,'電池正極'],n:[95,276,'電池負極'],glass:[290,60,'燈泡上方'],screw:[312,226,'燈泡側面'],tip:[360,300,'燈泡底部']};let W=[],sel=null,on=0;
+ $('sub').textContent='點一個圓圈，再點另一個圓圈，就會接上一條電線。';
+ $('opts').innerHTML='<button id="undo">拆掉電線</button>';
+ const C=(a,b)=>{const A=N[a],B=N[b],lo=[a,b].includes('n')&&![a,b].includes('p');return a!=b&&'pn'.includes(a)&&'pn'.includes(b)?`M${A[0]} ${A[1]}C10 ${A[1]} 10 ${B[1]} ${B[0]} ${B[1]}`:`M${A[0]} ${A[1]}C${A[0]+(A[0]<200?100:-100)} ${A[1]+(lo?40:-10)} ${B[0]+(B[0]<200?100:-100)} ${B[1]+(lo?30:0)} ${B[0]} ${B[1]}`};
+ const draw=()=>{setPic(fig(`<svg viewBox="0 -32 480 372"><g transform="translate(95 161) rotate(90) scale(1.65)">${bat(0,0)}</g><g transform="translate(210 -4)">${bigBulb(on,0)}</g>${W.map(([a,b],i)=>`<path d="${C(a,b)}" fill="none" stroke="${i?'#3d3d46':'#d63a2f'}" stroke-width="7" stroke-linecap="round"/>${on?`<path d="${C(a,b)}" class="flow" fill="none" stroke="#ffd75a" stroke-width="4"/>`:''}`).join('')}${Object.entries(N).map(([k,[x,y,n]])=>`<g class="tap" data-n="${k}" tabindex="0" role="button" aria-label="${n}"><circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle class="hi" cx="${x}" cy="${y}" r="13" fill="${sel==k?'#1b9aff':'#fff'}" stroke="#0a736e" stroke-width="5"/></g>`).join('')}</svg>`));$('pic').firstChild.style.maxWidth='560px';
+  for(const g of $('pic').querySelectorAll('.tap')){g.onclick=()=>tap(g.dataset.n);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();tap(g.dataset.n);$('pic').querySelector(`[data-n=${g.dataset.n}]`)?.focus()}}}};
+ const tap=k=>{if(busy)return;if(W.length>1){W=[];fb('')}if(!sel){sel=k;return draw()}if(sel==k){sel=null;return draw()}W.push([sel,k]);sel=null;
+  const pole=w=>w.find(x=>x=='p'||x=='n'),end=w=>w.find(x=>x=='screw'||x=='tip');let m='';
+  if(W.some(w=>w.includes('p')&&w.includes('n')))m='危險！電線直接把電池的正極和負極接在一起，電池會發燙。';
+  else if(W.length>1){if(W.some(w=>w.includes('glass')))m='玻璃罩不會導電，電線接在這裡沒有用。';else if(W.some(w=>!pole(w)||!end(w)))m='每一條電線都要一端接電池，一端接燈泡。';else if(pole(W[0])==pole(W[1]))m='兩條電線都接在電池的同一極，沒有形成通路。';else if(end(W[0])==end(W[1]))m='兩條電線都接在燈泡的同一個地方，電流沒有通過燈絲。';else{on=1;busy=1;draw();$('opts').innerHTML='';good();return fb(q.why,'good',1)}}
+  if(m){while(W.length<2)W.push(W[0]);miss(LV[0].note[2]);fb(m+'拆掉重接看看。','miss')}else fb('');draw()};
+ $('undo').onclick=()=>{W=[];sel=null;fb('');draw()};draw()}
+
+function fans(q){let c={b:'one',flip:false,on:false};
+ const draw=()=>{const sp=c.on?(c.b=='ser'?2:1):0;setPic(fig(circ({b:c.b,flip:c.flip,sw:c.on?1:0,mot:{sp,dir:c.flip?1:-1}}),c.on?`${c.flip?'順時針':'逆時針'}轉動，風力${sp>1?'強':'弱'}`:'沒有轉動'));
+  $('opts').innerHTML=(busy?[]:[['one','一個電池'],['ser','兩個電池串聯'],['par','兩個電池並聯'],['flip','電池正負極反過來'],['on',c.on?'關掉開關':'打開開關']]).map(([k,n])=>`<button data-k="${k}" class="${k==c.b||k=='flip'&&c.flip?'sel':''}" aria-pressed="${k==c.b||!!c[k]}">${n}</button>`).join('');
+  for(const b of $('opts').children)b.onclick=()=>{const k=b.dataset.k;if(k=='on'){c.on=!c.on;if(c.on){if(q.goal(c)){busy=1;good();draw();return fb('任務完成！'+q.why,'good',1)}if(c.b!='one'||c.flip)miss(q.why);fb(q.hint,c.b!='one'||c.flip?'miss':'')}else fb('')}else{c.on=false;fb('');if(k=='flip')c.flip=!c.flip;else c.b=k}draw();$('opts').querySelector(`[data-k=${k}]`)?.focus({preventScroll:true})}};draw()}
+
+function spot(q){let left=6;const n=()=>$('sub').textContent=left?`點一點危險的圖。還有 ${left} 個。`:'全部找到了！';n();
+ setPic(`<div id="spot">${SP.map(([t,,,s],i)=>`<button data-i="${i}">${wrap(s)}${t}</button>`).join('')}</div>`);
+ for(const b of $('spot').children)b.onclick=()=>{const [t,d,w]=SP[b.dataset.i];b.disabled=true;b.style.color='var(--ink)';if(d){b.className='ok';left--;n();if(!left){for(const x of $('spot').children)x.disabled=true;good();return fb(w+q.why,'good',1)}good();fb('找到危險！'+w,'good')}else{b.className='no';miss(w);fb('這個是安全的。'+w,'miss')}}}
+
+function finish(){const k=S.lv,s=S.err<2?3:S.err<5?2:1;S.view='end';S.stars[k]=Math.max(S.stars[k],s);S.rev[k]=S.miss;save();endView(s);beep(523,659,784,1047)}
+function endView(s){const k=S.lv,L=LV[k],nx=S.stars.findIndex(x=>!x);$('home').hidden=true;$('play').hidden=false;$('game').hidden=true;$('end').hidden=false;$('lt').textContent=L.n;$('dots').innerHTML='';
+ $('end').innerHTML=`${lantern(k,1)}<h2>燈籠亮了！</h2><div id="stars" role="img" aria-label="${s} 顆星">${[1,2,3].map(i=>star(i<=s)).join('')}</div><p>${S.err?`這一關錯了 ${S.err} 次。`:'這一關全部答對，太厲害了！'}</p><ul>${L.note.map(x=>`<li>${x}</li>`).join('')}</ul><div class="b"><button class="line" id="again">再玩一次</button><button class="go" id="cont">${nx<0?'看燈會':'下一關'}</button></div>`;
+ $('again').onclick=()=>start(k);$('cont').onclick=()=>nx<0?home():start(nx);scrollTo(0,0)}
+function start(k){Object.assign(S,{lv:k,i:0,err:0,miss:[]});step()}
+
+/* ---------- 攤位遊戲 ---------- */
+const AR={
+ maze:['接通大作戰','轉動電線，讓電路變成通路。',b=>b?`完成 ${b} 關`:'還沒有紀錄'],
+ fall:['導電快手','接住會導電的，躲開不會導電的！',b=>b?`最高 ${b} 分`:'還沒有紀錄'],
+ des:['電路設計師','看客人的訂單，接出他要的電路。',b=>b?`最多完成 ${b} 張訂單`:'還沒有紀錄']};
+const awn=(c,x)=>`<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0H300V170H0Z" fill="${c}"/>${x}${[0,1,2,3,4,5].map(i=>`<path d="M${i*50} 0H${i*50+50}V22a25 18 0 0 1-50 0Z" fill="${i%2?'#fff7e6':'#e2483d'}"/>`).join('')}</svg>`;
+const ART={
+ maze:awn('#0a736e',`<path d="M70 125V70H230V125Z" fill="none" stroke="#ffc83d" stroke-width="9" stroke-linejoin="round"/>${bat(150,125)}<g transform="translate(150 74) scale(.62)">${bulb(0,0,2)}</g>`),
+ fall:awn('#f2a33a',`<g transform="translate(75 72) rotate(-20)">${IT.長尾夾.replace(/<path d="M-58[^>]*>/,'')}</g><g transform="translate(155 85) scale(.8)"><circle r="31" fill="#dfe5e8" stroke="#7f898f" stroke-width="4"/><text y="9" text-anchor="middle" font-size="26" font-weight="900" fill="#4d565b">10</text></g><g transform="translate(235 78) rotate(25) scale(.8)">${IT.橡皮擦}</g><path d="M95 136H205L190 170H110Z" fill="#8a1230"/><path d="M88 128H212V140H88Z" fill="#560a20"/>`),
+ des:awn('#8a1230',`<g transform="translate(8 34) scale(.6)">${lantern(4,1).replace(/<\/?svg[^>]*>/g,'')}</g><rect x="128" y="36" width="160" height="122" rx="10" fill="#fff7e6"/><g transform="translate(118 42) scale(.44)">${circ({l:'par',v:2}).replace(/<\/?svg[^>]*>/g,'')}</g>`)};
+function fair(){$('fair').innerHTML=Object.entries(AR).map(([k,a])=>`<button data-g="${k}">${ART[k]}<b>${a[0]}</b><span>${a[1]}</span><em>${a[2](S.best[k])}</em></button>`).join('')}
+$('fair').onclick=e=>{const b=e.target.closest('button');if(b)arc(b.dataset.g)};$('aback').onclick=()=>home();
+function arc(g){S.view='arc';S.g=g;save();run++;$('home').hidden=$('play').hidden=true;$('arc').hidden=false;$('at').textContent=AR[g][0];$('abtn').innerHTML='';$('ag').innerHTML='';({maze,fall,des})[g]();scrollTo(0,0)}
+const record=(g,v)=>{const n=v>S.best[g];if(n){S.best[g]=v;save()}return n};
+const over=(h,p,btn,fn)=>{$('over')?.remove();$('ag').insertAdjacentHTML('beforeend',`<div id="over"><h2>${h}</h2>${p?`<p>${p}</p>`:''}<button class="go" id="ov">${btn}</button></div>`);$('ov').onclick=()=>{$('over').remove();fn()};$('ov').focus({preventScroll:true})};
+const rnd=n=>Math.random()*n|0;
+
+/* 1 接通大作戰：在格子上做出一個封閉迴路，再把每一片轉亂 */
+function makeMaze(lv){const n=lv<4?4:lv<12?6:8,k=n/2,t=Math.min(k*k,lv<4?lv+1:lv<12?lv:lv-3),bn=Math.min(1+(lv/3|0),5);
+ for(;;){const inn=new Set([rnd(k*k)]),E={};const D=[[0,-1],[1,0],[0,1],[-1,0]];
+  while(inn.size<t){const a=[...inn][rnd(inn.size)],d=rnd(4),x=a%k+D[d][0],y=(a/k|0)+D[d][1],b=y*k+x;if(x<0||y<0||x>=k||y>=k||inn.has(b))continue;inn.add(b);E[a+'_'+d]=E[b+'_'+(d+2)%4]=1}
+  const c=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++){const a=(y>>1)*k+(x>>1),R=x%2,B=y%2;if(!inn.has(a)){c.push({k:'',t:lv>1&&Math.random()<.55?'SC'[rnd(2)]:'',s:-1,r:rnd(4)});continue}
+   const v=B?2:0,h=R?1:3,p=[E[a+'_'+v]?v:(h+2)%4,E[a+'_'+h]?h:(v+2)%4].sort();
+   if(p[1]-p[0]==2)c.push({k:'',t:'S',s:p[0],r:0});else c.push({k:'',t:'C',s:p[0]==0&&p[1]==3?3:p[0],r:0})}
+  const st=c.filter(q=>q.s>=0&&q.t=='S');if(st.length<bn+1)continue;shuffle(st).slice(0,bn+1).forEach((q,i)=>q.k=i?'L':'B');
+  for(const q of c)if(q.s>=0)q.r=q.k=='B'?q.s:rnd(4);
+  const m={lv,n,c,st:0};if(!trace(m).ok)return m}}
+const ports=q=>q.t=='S'?[q.r%4,(q.r+2)%4]:q.t?[q.r%4,(q.r+1)%4]:[];
+function trace(m){const {n,c}=m,b=c.findIndex(q=>q.k=='B'),seen=new Set([b]);let ok=false;
+ for(const d0 of ports(c[b])){let i=b,d=d0;for(;;){const x=i%n+[0,1,0,-1][d],y=(i/n|0)+[-1,0,1,0][d];if(x<0||y<0||x>=n||y>=n)break;const j=y*n+x,p=ports(c[j]),f=(d+2)%4;if(!p.includes(f))break;if(j==b){ok=true;break}seen.add(j);d=p[0]==f?p[1]:p[0];i=j}}
+ return{seen,ok:ok&&c.every((q,i)=>q.k!='L'||seen.has(i)),loop:ok}}
+function maze(){if(!S.mz)S.mz=makeMaze(1);const m=S.mz,n=m.n;let done=0;
+ const tile=(q,i)=>`<g class="t" data-i="${i}" transform="translate(${i%n*60+30} ${(i/n|0)*60+30})" ${q.t&&q.k!='B'?`tabindex="0" role="button" aria-label="第 ${(i/n|0)+1} 排第 ${i%n+1} 格"`:''}><rect x="-28" y="-28" width="56" height="56" rx="8" fill="${q.k=='B'?'#ffe3a0':'#fff7e6'}" ${q.t?'':'opacity=".18"'}/><g class="w" style="transform:rotate(${q.r*90}deg)">${q.t=='S'?'<path d="M0-30V30" fill="none" stroke-width="9"/>':q.t?'<path d="M0-30V-14Q0 0 14 0H30" fill="none" stroke-width="9"/>':''}</g><g class="x"></g></g>`;
+ $('ag').innerHTML=`<svg viewBox="0 0 ${n*60} ${n*60}">${m.c.map(tile).join('')}</svg>`;const G=[...$('ag').querySelectorAll('.t')];
+ const paint=()=>{const T=trace(m),win=T.ok;G.forEach((g,i)=>{const q=m.c[i];g.classList.toggle('c',T.seen.has(i));g.querySelector('.w').style.transform=`rotate(${q.r*90}deg)`;
+   if(q.k)g.querySelector('.x').innerHTML=q.k=='B'?`<g transform="rotate(${q.r%2?0:90}) scale(.43)">${bat(0,0)}</g>`:`<circle r="19" fill="#fff7e6"/><g transform="translate(0 15) scale(.6)">${bulb(0,0,win?3:0)}</g>`;
+   if(win&&T.seen.has(i)){const p=g.querySelector('.w path');if(p&&!g.querySelector('.flow')){const f=p.cloneNode();f.setAttribute('class','flow');f.setAttribute('stroke-width',4);f.style.stroke='#ffd75a';p.after(f)}}});
+  $('as').textContent=`第 ${m.lv} 關`;$('tip').textContent=win?`通路完成！一共轉了 ${m.st} 次。`:T.loop?'電路通了，可是還有燈泡沒接到。':'點一下電線就會轉。紅色的線已經接到電池。';
+  if(win&&!done){done=1;beep(523,659,784);record('maze',m.lv);S.mz=makeMaze(m.lv+1);$('abtn').innerHTML='<button class="go" id="nx">下一關</button>';$('nx').onclick=()=>arc('maze');$('nx').focus({preventScroll:true})}save()};
+ const turn=i=>{const q=m.c[i];if(done||!q.t)return;if(q.k=='B'){$('tip').textContent='電池固定在這裡，請轉動旁邊的電線。';return}q.r++;m.st++;beep(330);paint()};
+ G.forEach((g,i)=>{g.onclick=()=>turn(i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();turn(i)}}});
+ $('abtn').innerHTML='<button class="line" id="hint">給我提示</button><button class="line" id="new">換一題</button>';
+ $('hint').onclick=()=>{const w=m.c.filter(q=>q.s>=0&&(q.t=='S'?(q.r-q.s)%2:(q.r-q.s)%4));if(!w.length||done)return;const q=w[rnd(w.length)];while(q.t=='S'?(q.r-q.s)%2:(q.r-q.s)%4)q.r++;m.st++;beep(440,550);paint()};
+ $('new').onclick=()=>{S.mz=makeMaze(m.lv);arc('maze')};paint()}
+
+/* 2 導電快手 */
+const FI={...IT,
+ 鑰匙:'<circle cx="-26" r="17" fill="none" stroke="#c9962b" stroke-width="10"/><path d="M-9 0H46M28 0V16M42 0V16" stroke="#c9962b" stroke-width="9" fill="none"/>',
+ 塑膠尺:'<rect x="-52" y="-13" width="104" height="26" rx="3" fill="#8fd6e8" stroke="#3b93ab" stroke-width="2"/><path d="M-42-13v11M-28-13v7M-14-13v11M0-13v7M14-13v11M28-13v7M42-13v11" stroke="#1d6276" stroke-width="2.500"/>',
+ 木筷:'<path d="M-52-10 52-3M-52 12 52 6" stroke="#b9803f" stroke-width="8" stroke-linecap="round"/><path d="M30-4 52-3M30 7 52 6" stroke="#7d4f1e" stroke-width="8" stroke-linecap="round"/>',
+ 電池:bat(0,0)};
+const BADI=['橡皮擦','色紙','電線的塑膠皮','塑膠尺','木筷'],IMG={};
+const loadImg=()=>{for(const k in FI)if(!IMG[k]){const im=IMG[k]=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="-64 -48 128 96">${k=='電池'||k=='銅線'?FI[k]:FI[k].replace(/<path d="M-58 0H[^>]*>/,'')}</svg>`)}};
+function fall(){loadImg();const me=run,W=400,H=Math.max(400,Math.min(600,Math.round((innerHeight-150)/Math.min(560,innerWidth-24)*W)));
+ $('ag').innerHTML='<canvas id="cv" tabindex="0" aria-label="左右移動推車接住導電的物品"></canvas>';const cv=$('cv'),x=cv.getContext('2d'),dp=Math.min(2,devicePixelRatio||1)*1.4;cv.width=W*dp;cv.height=H*dp;x.scale(dp,dp);
+ let P,key=0;const F='"Chiron GoRound TC","Noto Sans TC",sans-serif';
+ const init=()=>{P={px:200,tx:200,it:[],fx:[],hp:3,sc:0,co:0,t:0,nx:.4,fe:0,miss:new Set(),on:0,shake:0}};
+ const hud=()=>{$('as').textContent=`${P.sc} 分`;$('tip').textContent=P.fe>0?'電力加倍！':P.co>1?`連續接到 ${P.co} 個！`:'用手指、滑鼠或左右鍵移動推車。接到電池，得分加倍！'};
+ const draw=()=>{x.fillStyle=P.fe>0?'#b3302a':'#6f0e28';x.fillRect(0,0,W,H);x.fillStyle='#560a20';x.beginPath();x.ellipse(90,H,210,70,0,0,7);x.ellipse(330,H,190,95,0,0,7);x.fill();
+  for(const o of P.it){x.save();x.translate(o.x,o.y);x.fillStyle='#fff7e6';x.beginPath();x.arc(0,0,37,0,7);x.fill();if(o.n=='電池'){x.strokeStyle='#ffc83d';x.lineWidth=5;x.stroke()}x.rotate(Math.sin(o.a)*.25);if(IMG[o.n].complete&&IMG[o.n].naturalWidth)x.drawImage(IMG[o.n],-40,-30,80,60);x.restore()}
+  const lit=Math.min(1,P.co/10),cx=P.px+(P.shake>0?Math.sin(P.t*60)*5:0),cy=H-42;
+  x.fillStyle=`rgba(255,200,61,${.1+lit*.45})`;x.beginPath();x.arc(cx,cy+6,48+lit*26,0,7);x.fill();
+  x.fillStyle='#fff7e6';x.beginPath();x.moveTo(cx-50,cy-14);x.lineTo(cx+50,cy-14);x.lineTo(cx+38,cy+24);x.lineTo(cx-38,cy+24);x.fill();x.fillStyle='#0a8f88';x.fillRect(cx-55,cy-20,110,10);
+  x.fillStyle=P.co>2?'#ffc83d':'#dfe6ea';x.beginPath();x.arc(cx,cy+5,13,0,7);x.fill();x.fillStyle='#33121a';for(const d of[-24,24]){x.beginPath();x.arc(cx+d,cy+27,10,0,7);x.fill()}
+  x.textAlign='center';x.font='900 20px '+F;for(const f of P.fx){x.globalAlpha=Math.max(0,f.l);x.fillStyle=f.c;x.fillText(f.s,Math.max(90,Math.min(310,f.x)),f.y);x.globalAlpha=1}
+  for(let i=0;i<3;i++){x.fillStyle=i<P.hp?'#ffc83d':'#3d0616';x.beginPath();x.arc(24+i*28,24,10,0,7);x.fill();x.fillRect(19+i*28,32,10,7)}};
+ let last=0;const loop=now=>{if(me!=run||!P.on)return;const dt=Math.min(.04,(now-last)/1000||0);last=now;P.t+=dt;P.fe-=dt;P.shake-=dt;P.nx-=dt;
+  if(key)P.tx=Math.max(50,Math.min(350,P.tx+key*430*dt));P.px+=(P.tx-P.px)*Math.min(1,dt*16);
+  if(P.nx<0){P.nx=Math.max(.42,1.1-P.t*.009);const z=Math.random(),n=z<.05?'電池':z<.45?BADI[rnd(5)]:Object.keys(FI).filter(k=>k!='電池'&&!BADI.includes(k))[rnd(6)];P.it.push({n,x:50+Math.random()*300,y:-40,a:rnd(6),v:(110+Math.min(230,P.t*2.6))*(.85+Math.random()*.3)})}
+  P.it=P.it.filter(o=>{o.y+=o.v*dt;o.a+=dt*2;if(o.y>H-84&&o.y<H-28&&Math.abs(o.x-P.px)<64){const bd=BADI.includes(o.n);
+    if(bd){P.hp--;P.co=0;P.shake=.4;P.miss.add(o.n);bad();P.fx.push({s:o.n+'不導電！',x:o.x,y:H-100,l:1.3,c:'#ffb3a0'})}else{P.co++;const g=(10+Math.min(P.co-1,10)*2)*(P.fe>0?2:1);P.sc+=g;if(o.n=='電池'){P.fe=6;beep(660,880,1100)}else beep(440+Math.min(P.co,12)*40);P.fx.push({s:`${o.n} +${g}`,x:o.x,y:H-100,l:1,c:'#ffe08a'})}return false}
+   if(o.y>H+40){if(!BADI.includes(o.n))P.co=0;return false}return true});
+  P.fx=P.fx.filter(f=>(f.l-=dt,f.y-=40*dt,f.l>0));hud();draw();
+  if(P.hp<1){P.on=0;const nw=record('fall',P.sc);beep(400,300,200);return over(nw?'新紀錄！':'遊戲結束',`得到 ${P.sc} 分，最高 ${S.best.fall} 分。<br>不良導體：${[...P.miss].join('、')}`,'再玩一次',go)}requestAnimationFrame(loop)};
+ const go=()=>{init();P.on=1;last=performance.now();cv.focus({preventScroll:true});requestAnimationFrame(loop)};
+ const mv=e=>{const b=cv.getBoundingClientRect();P.tx=Math.max(50,Math.min(350,(e.clientX-b.left)/b.width*W))};cv.onpointermove=mv;cv.onpointerdown=e=>{cv.setPointerCapture?.(e.pointerId);mv(e)};
+ cv.onkeydown=e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();key=e.key=='ArrowLeft'?-1:1}};cv.onkeyup=e=>{if(e.key.startsWith('Arrow'))key=0};cv.onblur=()=>key=0;
+ init();hud();draw();over('導電快手','接住金屬和電池，躲開橡皮擦、塑膠、紙和木頭。<br>碰到 3 次不良導體就結束。','開始',go)}
+
+/* 3 電路設計師：m=1 是風扇，ok 檢查電池(b)、燈泡(l)、反接(flip)，g 表示驗收時拿掉一個燈泡 */
+const W1='電池串聯時，燈泡會比較亮。',W2='電池並聯時，亮度不變，電力可以持續較久。',W3='燈泡並聯時，每個燈泡都維持原來的亮度。',W4='燈泡串聯時，燈泡亮度會減弱。',W5='燈泡並聯時有各自的通路，壞掉一個，另一個還會亮。',W6='燈泡串聯時在同一個通路上，壞掉一個就變成斷路。',W7='電池串聯時，風扇的風更強。',W8='電池正極、負極反過來接，風扇就往反方向轉。',W9='電池並聯時，風力不變，電力可以持續較久。';
+const OD=[
+ {q:'我要一個燈泡，比原來更亮！',ok:c=>c.l=='one'&&c.b=='ser',w:W1},
+ {q:'我要一個燈泡，亮度不變，但是電力要更持久。',ok:c=>c.l=='one'&&c.b=='par',w:W2},
+ {q:'我只有一個電池，要讓兩個燈泡都維持原來的亮度。',ok:c=>c.b=='one'&&c.l=='par',w:W3},
+ {q:'我只有一個電池，要兩個暗一點的燈泡當小夜燈。',ok:c=>c.b=='one'&&c.l=='ser',w:W4},
+ {q:'風扇的風太弱了，我要更強的風！',m:1,ok:c=>c.b=='ser',w:W7},
+ {q:'我的風扇要改成順時針轉。',m:1,ok:c=>c.flip,w:W8},
+ {q:'我要兩個燈泡，壞掉一個，另一個還要亮。',g:1,ok:c=>c.l=='par',w:W5},
+ {q:'我要兩個燈泡，拿掉一個，另一個也要熄滅。',g:1,ok:c=>c.l=='ser',w:W6},
+ {q:'我要兩個燈泡，而且兩個都比原來更亮！',ok:c=>c.l=='par'&&c.b=='ser',w:W3+W1},
+ {q:'我的風扇風力不變就好，但是電力要更持久。',m:1,ok:c=>c.b=='par',w:W9},
+ {q:'我要順時針轉，而且風更強的風扇！',m:1,ok:c=>c.flip&&c.b=='ser',w:W8+W7},
+ {q:'我要順時針轉，風力不變，電力更持久的風扇。',m:1,ok:c=>c.flip&&c.b=='par',w:W8+W9},
+ {q:'我要逆時針轉，而且風更強的風扇！',m:1,ok:c=>!c.flip&&c.b=='ser',w:W7}];
+const dsBright=c=>{const p=(c.b=='ser'?2:1)/(c.l=='ser'?2:1);return p>1?3:p<1?1:2};
+function des(){const me=run,MX=60;let o,c,left=MX,n=0,go=0,on=0,tries=0,bag=[],prev=-1,first=1,cu=0;const mis=new Set();
+ $('ag').innerHTML='<div id="tm"><i></i></div><div id="ord"></div><div id="brd"></div><div id="pk"></div><button class="go" id="test">打開開關，請客人驗收</button>';
+ const clock=()=>{$('tm').firstChild.style.width=Math.max(0,left/MX*100)+'%';$('as').textContent=`${n} 張　剩 ${Math.max(0,Math.ceil(left))} 秒`};
+ const view=()=>{const mot=o.m&&{sp:on?(c.b=='ser'?2:1):0,dir:c.flip?1:-1},v=dsBright(c);
+  $('brd').innerHTML=circ({b:c.b,l:c.l,flip:c.flip,sw:on?1:0,mot,v:!o.m&&on?(on==2&&c.l=='ser'?0:v):0,gone:on==2});
+  const P=[['電池','b',[['one','一個'],['ser','兩個串聯'],['par','兩個並聯']]],o.m?['方向','flip',[[0,'原來的接法'],[1,'正負極反接']]]:['燈泡','l',[['one','一個'],['ser','兩個串聯'],['par','兩個並聯']]]];
+  $('pk').innerHTML=P.map(([t,k,a])=>`<div class="pick ${a.length<3?'w':''}"><b>${t}</b>${a.map(([v,x])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${c[k]==v}">${x}</button>`).join('')}</div>`).join('')};
+ const next=()=>{if(!bag.length){bag=first?[...shuffle([0,1,2,3,4,5]),...shuffle([6,7,8,9,10,11,12])]:shuffle(OD.map((_,i)=>i));first=0;if(bag[0]==prev)bag.push(bag.shift())}prev=bag.shift();o=OD[prev];c={b:'one',l:'one',flip:0};on=0;tries=0;go=1;cu=(cu+1)%5;
+  $('ord').innerHTML=`${lantern(cu,1)}<p>${o.q}</p>`;$('tip').textContent=o.m?'原來的風扇：一個電池，逆時針轉。':'原來的亮度：一個電池接一個燈泡。';$('test').disabled=false;view();clock()};
+ const said=()=>{if(o.m)return`這個風扇${c.flip?'順時針':'逆時針'}轉，風力${c.b=='ser'?'變強':'不變'}${c.b=='par'?'，電力比較持久':''}。`;return`${c.l=='one'?'一個燈泡':'兩個燈泡'}，${['','比原來暗','和原來一樣亮','比原來亮'][dsBright(c)]}${c.b=='par'?'，電力比較持久':''}${o.g&&c.l!='one'?(c.l=='ser'?'，拿掉一個就全部不亮':'，拿掉一個，另一個還會亮'):''}。`};
+ $('pk').onclick=e=>{const b=e.target.closest('button');if(!b||$('test').disabled)return;const k=b.dataset.k,v=b.dataset.v;c[k]=k=='flip'?+v:v;on=0;go=1;beep(330);view();$('pk').querySelector(`[data-k=${k}][data-v="${v}"]`).focus({preventScroll:true})};
+ $('test').onclick=async()=>{if(on)return;const ok=o.ok(c);go=0;on=o.g&&c.l!='one'?2:1;
+  if(ok){n++;left=Math.min(MX,left+Math.max(3,9-n*.4));$('test').disabled=true;$('tip').textContent='客人很滿意！'+said();good();view();clock();await new Promise(r=>setTimeout(r,1500));if(me==run)next()}
+  else{left-=5;tries++;mis.add(o.w);bad();view();clock();$('tip').textContent='不是客人要的。'+(tries>1?'提示：'+o.w:said());if(left<=0)end()}};
+ const end=()=>{go=0;clearInterval(T);const nw=record('des',n);beep(400,300,200);$('test').disabled=true;over(nw?'新紀錄！':'時間到！',`完成 ${n} 張訂單，最多 ${S.best.des} 張。`,'再玩一次',()=>arc('des'));if(mis.size)$('ov').insertAdjacentHTML('beforebegin',`<ul>${[...mis].slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ul>`)};
+ let last=performance.now();const T=setInterval(()=>{const t=performance.now(),d=Math.min(.3,(t-last)/1000);last=t;if(me!=run)return clearInterval(T);if(!go||document.hidden)return;left-=d;clock();if(left<=0)end()},100);
+ next();go=0;over('電路設計師','照客人的訂單選好電池和燈泡的接法，再打開開關驗收。<br>做對會加時間，做錯扣 5 秒。','開始營業',()=>{go=1})}
+
+$('row').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.k)};
+$('back').onclick=home;
+$('snd').onclick=()=>{S.snd=!S.snd;home();good()};
+$('reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){delete b.dataset.c;b.textContent='全部重玩';S.stars=[0,0,0,0,0];S.rev=[[],[],[],[],[]];home()}else{b.dataset.c=1;b.textContent='確定清除星星？再按一次'}};
+function boot(d){let o=d&&d.stars?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(o&&Array.isArray(o.stars))Object.assign(S,o,{best:{...S.best,...o.best}});
+ if(d&&d.stars&&S.view=='play')step();else if(d&&d.stars&&S.view=='arc'&&AR[S.g])arc(S.g);else if(d&&d.stars&&S.view=='end')endView(S.err<2?3:S.err<5?2:1);else home()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
